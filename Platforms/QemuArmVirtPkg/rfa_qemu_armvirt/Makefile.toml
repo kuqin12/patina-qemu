@@ -1,0 +1,39 @@
+[config]
+skip_core_tasks = true
+
+[env]
+CARGO_TARGET_DIR = { value = "target", condition = { env_not_set = ["CARGO_TARGET_DIR"] } }
+
+[env.development]
+RUSTC_PROFILE = "dev"
+RUSTC_TARGET = "debug"
+
+[env.release]
+RUSTC_PROFILE = "release"
+RUSTC_TARGET = "release"
+
+[tasks.default]
+alias = "build"
+
+[tasks.check]
+description = "Check the BL31 firmware without linking it."
+command = "cargo"
+args = ["check", "--locked", "--profile", "${RUSTC_PROFILE}"]
+
+[tasks.build]
+description = "Build the BL31 binary, ELF, linker map, and disassembly."
+script_runner = "@duckscript"
+script = '''
+out = get_env CARGO_TARGET_DIR
+profile = get_env RUSTC_PROFILE
+dir = get_env RUSTC_TARGET
+name = get_env CARGO_MAKE_CRATE_NAME
+artifacts = set "${out}/aarch64-unknown-none-softfloat/${dir}"
+
+exec --fail-on-error cargo rustc --locked --profile ${profile} -- -C "link-arg=-Map=${artifacts}/bl31.map"
+cp "${artifacts}/${name}" "${out}/bl31.elf"
+cp "${artifacts}/bl31.map" "${out}/bl31.map"
+exec --fail-on-error rust-objcopy -O binary "${out}/bl31.elf" "${out}/bl31.bin"
+dump = exec --fail-on-error rust-objdump -dC "${out}/bl31.elf"
+writefile "${out}/bl31.dump" ${dump.stdout}
+'''

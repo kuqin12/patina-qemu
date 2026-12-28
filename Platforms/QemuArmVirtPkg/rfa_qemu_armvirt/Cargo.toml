@@ -1,0 +1,44 @@
+# Copyright The Rusted Firmware-A Contributors.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+[package]
+name = "rfa-qemu-armvirt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "BSD-3-Clause"
+description = "RF-A for QEMU ARM virt platform"
+publish = false
+
+[dependencies]
+arm-pl011-uart = { version = "0.6.0", default-features = false }
+arm-pl061 = { version = "0.3.0", default-features = false }
+rf-a-core = { git = "https://git.trustedfirmware.org/RF-A/rusted-firmware-a.git", branch = "main", default-features = false }
+tf-firmware-handoff = { version = "0.2.0", optional = true }
+
+[build-dependencies]
+rf-a-build = { git = "https://git.trustedfirmware.org/RF-A/rusted-firmware-a.git", branch = "main" }
+
+[profile.dev]
+opt-level = "s"
+panic = "abort"
+
+[profile.release]
+debug = true
+panic = "abort"
+opt-level = "s"
+lto = "fat"
+strip = false
+overflow-checks = true
+codegen-units = 1
+
+[features]
+default = ["sel2", "transfer_list", "pauth", "max_log_info"]
+sel2 = ["rf-a-core/sel2"]
+transfer_list = ["dep:tf-firmware-handoff"]
+pauth = ["rf-a-core/pauth"]
+max_log_info = ["rf-a-core/max_log_info"]
+
+[patch.crates-io]
+arm-ffa = { path = "/home/kuqin/arm-ffa" }

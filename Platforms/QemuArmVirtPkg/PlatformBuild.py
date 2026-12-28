@@ -309,7 +309,6 @@ class PlatformBuilder(UefiBuilder, BuildSettingsManager):
         self.env.SetValue("BUILDREPORT_TYPES", "PCD DEPEX FLASH BUILD_FLAGS LIBRARY FIXED_ADDRESS HASH", "Setting build report types")
         self.env.SetValue("ARM_TFA_PATH", str(Path(self.GetWorkspaceRoot()) / "Silicon" / "Arm" / "TFA"), "Platform hardcoded")
         self.env.SetValue("ARM_HAF_PATH", str(Path(self.GetWorkspaceRoot()) / "Silicon" / "Arm" / "HAF"), "Platform hardcoded")
-        self.env.SetValue("ARM_RFA_PATH", str(Path(self.GetWorkspaceRoot()) / "Silicon" / "Arm" / "RFA"), "Platform hardcoded")
         self.env.SetValue("BLD_*_MEMORY_PROTECTION", "TRUE", "Default")
         # Include the MFCI test cert by default, override on the commandline with "BLD_*_SHIP_MODE=TRUE" if you want the retail MFCI cert
         self.env.SetValue("BLD_*_SHIP_MODE", "FALSE", "Default")
@@ -713,14 +712,14 @@ class PlatformBuilder(UefiBuilder, BuildSettingsManager):
             return ret
 
         logging.info("Building RFA")
-        rfa_path = Path(self.env.GetValue("ARM_RFA_PATH"))
+        rfa_path = Path(os.path.dirname(__file__)) / "rfa_qemu_armvirt"
         rfa_out = Path(self.env.GetValue("BUILD_OUTPUT_BASE")) / "RFA"
 
         # FEATURES="sel2 transfer_list" make PLAT=qemu build PAUTH_EL3=1 DEBUG=1 LOG_LEVEL=info BTI_EL3=1 PAUTH_LR_EL3=1
         shell_environment.GetEnvironment().set_shell_var("CARGO_TARGET_DIR", str(rfa_out))
         shell_environment.GetEnvironment().set_shell_var("FEATURES", "sel2 transfer_list")
-        cmd = "make"
-        args = "PLAT=qemu build PAUTH_EL3=1 DEBUG=1 LOG_LEVEL=info BTI_EL3=1 PAUTH_LR_EL3=1"
+        cmd = "cargo"
+        args = "make build"
         ret = RunCmd(cmd, args, workingdir=rfa_path)
         if ret != 0:
             return ret
