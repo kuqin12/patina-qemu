@@ -33,6 +33,10 @@ your `PATH` (restarting the terminal if necessary) and follow the steps below to
 By default, Hafnium and TF-A (used in the `QemuArmVirtPkg` build) are pulled in as precompiled binaries. Passing
 `HAF_TFA_BUILD=TRUE` on the `stuart_build` command line recompiles these components. This is only supported on Linux
 as those projects do not build natively on Windows. They still use clang to compile.
+
+Stuart setup checks out Hafnium and TF-A without recursively downloading their nested submodules. Source builds
+only initialize Hafnium's `prebuilts`, `project/reference`, `third_party/dtc`, `third_party/googletest`, and
+TF-A's `contrib/libtl`. At this time, Shrinkwrap, Event Log, libTPM, and Mbed TLS are not initialized.
 ```
 
 ## Building with Pytools
@@ -65,16 +69,10 @@ as those projects do not build natively on Windows. They still use clang to comp
 
 4. **Initialize and update submodules.** Only when submodules have updated.
 
-    First time setup:
+    Use Stuart for both first-time setup and subsequent submodule updates:
 
     ```bash
     stuart_setup -c Platforms/<Package>/PlatformBuild.py
-    ```
-
-    Subsequent submodule updates:
-
-    ```bash
-    git submodule update --recursive
     ```
 
 5. **Initialize and update dependencies.** Only as needed when `ext_dep`s change.
@@ -115,7 +113,7 @@ as those projects do not build natively on Windows. They still use clang to comp
 ### Custom Build Options
 
 | Option | Effect |
-|--------|--------|
+| -------- | -------- |
 | `SHUTDOWN_AFTER_RUN=TRUE` | Outputs a `startup.nsh` file to the location mapped as `fs0` with `reset -s` as the final line. Used in CI in combination with `--FlashOnly` to run QEMU to the UEFI shell and then execute the contents of `startup.nsh`. |
 | `QEMU_PATH=<path>` | Use a specific QEMU binary. |
 | `QEMU_HEADLESS=TRUE` | Run QEMU with no display. CI servers run headless and require this; locally it is not needed. |
@@ -142,6 +140,13 @@ For example, to enable E1000 network support, instead of the traditional `-D E10
 ```bash
 stuart_build -c Platforms/<Package>/PlatformBuild.py BLD_*_E1000_ENABLE=1
 ```
+
+## MM Crypto Entropy
+
+Both platforms include `RngStandaloneMm` to provide `EFI_RNG_PROTOCOL` in MM for OneCrypto.
+This is required even for ECDSA verification, which uses random blinding.
+Q35 uses `BaseRngLib` for this driver. ArmVirt uses its existing timer-backed `RngLib`,
+which is suitable for development only, not production entropy.
 
 ## References
 

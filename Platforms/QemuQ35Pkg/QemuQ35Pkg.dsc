@@ -177,6 +177,10 @@
   UefiUsbLib |MdePkg/Library/UefiUsbLib/UefiUsbLib.inf
 
   # Security Libraries
+  AuthenticodeLib       |SecurityPkg/Library/BaseAuthenticodeLib/BaseAuthenticodeLib.inf
+  CryptoIndicatorRegistrationLib|SecurityPkg/Library/CryptoIndicatorRegistrationLib/CryptoIndicatorRegistrationLibNull.inf
+  EcitEncodingLib       |SecurityPkg/Library/EcitEncodingLib/EcitEncodingLib.inf
+  ImageSecureBootVerificationResultTableLib|SecurityPkg/Library/ImageSecureBootVerificationResultTableLib/ImageSecureBootVerificationResultTableLib.inf
   SecurityManagementLib |MdeModulePkg/Library/DxeSecurityManagementLib/DxeSecurityManagementLib.inf
   SecurityLockAuditLib  |MdeModulePkg/Library/SecurityLockAuditDebugMessageLib/SecurityLockAuditDebugMessageLib.inf ##MU_CHANGE
   LockBoxLib            |MdeModulePkg/Library/LockBoxNullLib/LockBoxNullLib.inf
@@ -866,6 +870,11 @@ QemuQ35Pkg/Library/ResetSystemLib/DxeResetSystemLib.inf
 QemuQ35Pkg/Library/ResetSystemLib/StandaloneMmResetSystemLib.inf
 
 [Components.X64]
+  SecurityPkg/RandomNumberGenerator/RngStandaloneMm/RngStandaloneMm.inf {
+    <LibraryClasses>
+      RngLib|MdePkg/Library/BaseRngLib/BaseRngLib.inf
+  }
+
   #########################################
   # DXE Phase modules
   #########################################
