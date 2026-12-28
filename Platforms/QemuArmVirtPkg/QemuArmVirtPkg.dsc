@@ -662,6 +662,8 @@
   gArmTokenSpaceGuid.PcdGicDistributorBase|0x08000000
   gArmTokenSpaceGuid.PcdGicRedistributorsBase|0x080A0000
 
+  gUefiTestingPkgTokenSpaceGuid.PcdPlatformC3PowerState|0x41010022
+
   # PPI #13
   gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|29
   # PPI #14
@@ -919,8 +921,8 @@
   MsGraphicsPkg/DisplayEngineDxe/DisplayEngineDxe.inf
   QemuPkg/QemuVideoDxe/QemuVideoDxe.inf
   ArmPkg/Drivers/ArmPsciMpServicesDxe/ArmPsciMpServicesDxe.inf
-  # UefiTestingPkg/FunctionalSystemTests/MpManagement/Driver/MpManagement.inf # NOT APPLICABLE FOR PATINA DXE CORE
-  # UefiTestingPkg/FunctionalSystemTests/MpManagement/App/MpManagementTestApp.inf # NOT APPLICABLE FOR PATINA DXE CORE
+  UefiTestingPkg/FunctionalSystemTests/MpManagement/Driver/MpManagement.inf # NOT APPLICABLE FOR PATINA DXE CORE
+  UefiTestingPkg/FunctionalSystemTests/MpManagement/App/MpManagementTestApp.inf # NOT APPLICABLE FOR PATINA DXE CORE
 
   MdeModulePkg/Universal/Acpi/FirmwarePerformanceDataTableDxe/FirmwarePerformanceDxe.inf
   MsCorePkg/MuCryptoDxe/MuCryptoDxe.inf
