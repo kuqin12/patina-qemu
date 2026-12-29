@@ -15,6 +15,7 @@ dependencies = [
 [[package]]
 name = "arm-ffa"
 version = "0.6.0"
+source = "git+https://github.com/ArmFirmwareCrates/arm-ffa.git?rev=de8392cd#de8392cd9f31b4fcf9014d5b19d1689c93a43fa7"
 dependencies = [
  "num_enum",
  "thiserror",

@@ -41,4 +41,4 @@ pauth = ["rf-a-core/pauth"]
 max_log_info = ["rf-a-core/max_log_info"]
 
 [patch.crates-io]
-arm-ffa = { path = "/home/kuqin/arm-ffa" }
+arm-ffa = { git = "https://github.com/ArmFirmwareCrates/arm-ffa.git", rev = "de8392cd" }
