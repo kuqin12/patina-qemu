@@ -1,0 +1,13 @@
+[build]
+target = "aarch64-unknown-none-softfloat"
+
+# for our usage, we always want to enable bti and pauth
+[target.aarch64-unknown-none-softfloat]
+rustflags = [
+    "-C", "target-feature=+lse,+vh",
+    "--cfg", "bti",
+    "-Zbranch-protection=pac-ret,pc,bti",
+]
+
+[unstable]
+build-std = ["core", "compiler_builtins", "alloc"]
