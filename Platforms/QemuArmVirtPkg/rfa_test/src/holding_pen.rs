@@ -6,9 +6,7 @@ use super::{QemuCoreIndex, TRUSTED_MAILBOX_BASE};
 use core::{arch::asm, mem::offset_of};
 use rf_a_core::{
     aarch64::{dsb_sy, sev},
-    context::CoreIndex,
     naked_asm,
-    platform::my_core_pos,
 };
 
 const HOLD_BOOT_MAGIC1: u64 = 0xCAFE_CAFE;

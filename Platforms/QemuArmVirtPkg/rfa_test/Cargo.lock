@@ -317,12 +317,14 @@ dependencies = [
 name = "rfa-qemu-armvirt"
 version = "0.1.0"
 dependencies = [
+ "arm-generic-timer",
  "arm-pl011-uart",
  "arm-pl061",
  "rf-a-arm-common",
  "rf-a-build",
  "rf-a-core",
  "tf-firmware-handoff",
+ "zerocopy",
 ]
 
 [[package]]

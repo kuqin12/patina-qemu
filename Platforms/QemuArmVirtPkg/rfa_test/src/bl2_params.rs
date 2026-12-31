@@ -6,6 +6,7 @@
 
 use super::BL31_BASE;
 use rf_a_core::context::EntryPointInfo;
+use zerocopy::FromBytes;
 
 // TF-A plat/qemu/qemu/include/platform_def.h: BL2_BASE .. BL2_LIMIT.
 pub(super) const BL2_BASE: usize = BL31_BASE - 0x0003_5000;
@@ -46,6 +47,39 @@ struct Entry {
     pc: usize,
     _spsr: u32,
     args: [u64; 8],
+}
+
+#[repr(C)]
+#[derive(FromBytes, Clone, Copy)]
+pub(crate) struct PlatParamsFromBl2 {
+	/* TZ memory size */
+	pub DramSize: u64,
+	/* TZ memory base */
+	pub DramBase: u64,
+	/* UART port ID */
+	pub UartId: i32,
+	/* L2 ECC parity protection disable flag */
+	pub L2EccParityProtDis: i32,
+	/* SHMEM base address for storing the boot logs */
+	pub BootProfilerShmemBase: u64,
+	/* System Suspend Entry Firmware size */
+	pub Sc7entryFwSize: u64,
+	/* System Suspend Entry Firmware base address */
+	pub Sc7entryFwBase: u64,
+	/* Enable dual execution */
+	pub EnableCcplexLockStep: u8,
+}
+
+impl PlatParamsFromBl2 {
+    /// Size of the header in bytes.
+    pub const SIZE: usize = core::mem::size_of::<Self>();
+
+    /// Reads a header from a byte slice.
+    ///
+    /// Returns `None` if the slice is too small.
+    pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
+        Self::read_from_bytes(bytes.get(..Self::SIZE)?).ok()
+    }
 }
 
 fn checked_ptr<T>(address: usize) -> *const T {
